@@ -8,7 +8,16 @@ Timer-based cron scheduling for Localzet Server with five- and six-field express
 
 The parser supports five-field minute schedules and six-field second schedules. It aligns second-based rules to clock seconds and skips times that have already passed in the current minute. Calendar edge cases, timezone/DST behavior and missed-run recovery are outside the current scope.
 
-The current branch targets Localzet Server 7.x. Published `v1.x` releases require Server `^4.5`; this is the Server 7 release line.
+The current branch targets Localzet Server 7.x. The published 2.x and historical 1.x release lines have different requirements, as declared in each release's `composer.json`:
+
+| Cron release | PHP | Localzet Server |
+| --- | --- | --- |
+| `v2.0.0`–`v2.0.1` | `^8.1` | `^7.0` |
+| `v1.0.2`–`v1.0.3` | `^8.1` | `^4.5` |
+| `v1.0.1` | `^8` | `^4.5` |
+| `v1.0.0` | `>=7.1` | `^4.1` |
+
+Use the 2.x line with Server 7; the 1.x line targets Server 4. These are dependency constraints, not a runtime test matrix.
 
 ## Dependencies
 
@@ -21,7 +30,12 @@ The current branch targets Localzet Server 7.x. Published `v1.x` releases requir
 composer require localzet/cron:^2.0
 ```
 
-Use the 2.x release line with Server 7. The 1.x release line targets Server 4.
+After installation, check the selected versions separately:
+
+```sh
+composer show localzet/cron
+composer show localzet/server
+```
 
 ## Usage
 
